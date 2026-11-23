@@ -38,7 +38,13 @@
 <img class="marca--corta" src="/static/img/MARPE-simbolo.svg" alt="" width="681" height="311">
 </a>
 <nav class="nav" id="nav" aria-label="Navigation"><a href="/fr/productos.html">Produits</a><a href="/fr/servicios.html">Services</a><a href="/fr/sectores.html">Secteurs</a><a href="/fr/data-center.html">Data Centers</a><a href="/fr/equivalencias.html" aria-current="page">Équivalences</a><a href="/fr/nosotros.html">À propos</a><a href="/fr/faq.html">Questions</a><a href="/fr/contacto.html">Contact</a><a href="/en/blog/">Blog</a></nav>
-<div class="lang"><a href="/es/equivalencias.html" hreflang="es" lang="es">es</a><a href="/en/equivalencias.html" hreflang="en" lang="en">en</a><a href="/it/equivalencias.html" hreflang="it" lang="it">it</a><a href="/fr/equivalencias.html" hreflang="fr" lang="fr" aria-current="true">fr</a></div>
+<div class="lang">
+<button class="lang__toggle" type="button" aria-expanded="false" aria-controls="lang-options"
+aria-label="Langue: Français">
+FR<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="m3 4.5 3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+</button>
+<div class="lang__options" id="lang-options" hidden><a class="lang__option" href="/es/equivalencias.html" hreflang="es" lang="es"><span>Español</span></a><a class="lang__option" href="/en/equivalencias.html" hreflang="en" lang="en"><span>English</span></a><a class="lang__option" href="/it/equivalencias.html" hreflang="it" lang="it"><span>Italiano</span></a><a class="lang__option" href="/fr/equivalencias.html" hreflang="fr" lang="fr" aria-current="true"><span>Français</span></a></div>
+</div>
 <button class="menu-btn" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menú">
 <span></span><span></span><span></span></button>
 </div>
@@ -103,6 +109,38 @@ Nous écrire sur WhatsApp</a></div>
     n.setAttribute('data-open',String(!o));
     b.setAttribute('aria-expanded',String(!o));
   });}
+  var languages=document.querySelector('.lang');
+  if(languages){
+    var toggle=languages.querySelector('.lang__toggle'), options=languages.querySelector('.lang__options');
+    function closeLanguages(restoreFocus){
+      options.hidden=true;
+      toggle.setAttribute('aria-expanded','false');
+      if(restoreFocus) toggle.focus();
+    }
+    function openLanguages(){
+      options.hidden=false;
+      toggle.setAttribute('aria-expanded','true');
+      if(b&&n){n.setAttribute('data-open','false');b.setAttribute('aria-expanded','false');}
+    }
+    toggle.addEventListener('click',function(){
+      if(options.hidden) openLanguages(); else closeLanguages(false);
+    });
+    languages.addEventListener('keydown',function(e){
+      if(e.key==='Escape'&&!options.hidden){e.preventDefault();closeLanguages(true);}
+      if(e.key==='ArrowDown'&&e.target===toggle){
+        e.preventDefault();openLanguages();options.querySelector('a').focus();
+      }
+    });
+    options.addEventListener('click',function(e){
+      if(e.target.closest('a')) closeLanguages(false);
+    });
+    document.addEventListener('click',function(e){
+      if(!languages.contains(e.target)) closeLanguages(false);
+    });
+    document.addEventListener('focusin',function(e){
+      if(!languages.contains(e.target)) closeLanguages(false);
+    });
+  }
   if('IntersectionObserver' in window){
     var io=new IntersectionObserver(function(es){
       es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('on'); io.unobserve(e.target); } });

@@ -38,7 +38,13 @@
 <img class="marca--corta" src="/static/img/MARPE-simbolo.svg" alt="" width="681" height="311">
 </a>
 <nav class="nav" id="nav" aria-label="Navigation"><a href="/en/productos.html">Products</a><a href="/en/servicios.html">Services</a><a href="/en/sectores.html">Industries</a><a href="/en/data-center.html">Data Centers</a><a href="/en/equivalencias.html">Cross-reference</a><a href="/en/nosotros.html">About</a><a href="/en/faq.html">FAQ</a><a href="/en/contacto.html">Contact</a><a href="/en/blog/" aria-current="page">Blog</a></nav>
-<div class="lang"><a href="/es/blog/" hreflang="es" lang="es">es</a><a href="/en/blog/" hreflang="en" lang="en" aria-current="true">en</a><a href="/it/blog/" hreflang="it" lang="it">it</a><a href="/fr/blog/" hreflang="fr" lang="fr">fr</a></div>
+<div class="lang">
+<button class="lang__toggle" type="button" aria-expanded="false" aria-controls="lang-options"
+aria-label="Language: English">
+EN<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="m3 4.5 3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+</button>
+<div class="lang__options" id="lang-options" hidden><a class="lang__option" href="/es/blog/" hreflang="es" lang="es"><span>Español</span></a><a class="lang__option" href="/en/blog/" hreflang="en" lang="en" aria-current="true"><span>English</span></a><a class="lang__option" href="/it/" hreflang="it" lang="it"><span>Italiano</span><small>Inizio</small></a><a class="lang__option" href="/fr/" hreflang="fr" lang="fr"><span>Français</span><small>Accueil</small></a></div>
+</div>
 <button class="menu-btn" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menú">
 <span></span><span></span><span></span></button>
 </div>
@@ -86,6 +92,38 @@
     n.setAttribute('data-open',String(!o));
     b.setAttribute('aria-expanded',String(!o));
   });}
+  var languages=document.querySelector('.lang');
+  if(languages){
+    var toggle=languages.querySelector('.lang__toggle'), options=languages.querySelector('.lang__options');
+    function closeLanguages(restoreFocus){
+      options.hidden=true;
+      toggle.setAttribute('aria-expanded','false');
+      if(restoreFocus) toggle.focus();
+    }
+    function openLanguages(){
+      options.hidden=false;
+      toggle.setAttribute('aria-expanded','true');
+      if(b&&n){n.setAttribute('data-open','false');b.setAttribute('aria-expanded','false');}
+    }
+    toggle.addEventListener('click',function(){
+      if(options.hidden) openLanguages(); else closeLanguages(false);
+    });
+    languages.addEventListener('keydown',function(e){
+      if(e.key==='Escape'&&!options.hidden){e.preventDefault();closeLanguages(true);}
+      if(e.key==='ArrowDown'&&e.target===toggle){
+        e.preventDefault();openLanguages();options.querySelector('a').focus();
+      }
+    });
+    options.addEventListener('click',function(e){
+      if(e.target.closest('a')) closeLanguages(false);
+    });
+    document.addEventListener('click',function(e){
+      if(!languages.contains(e.target)) closeLanguages(false);
+    });
+    document.addEventListener('focusin',function(e){
+      if(!languages.contains(e.target)) closeLanguages(false);
+    });
+  }
   if('IntersectionObserver' in window){
     var io=new IntersectionObserver(function(es){
       es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('on'); io.unobserve(e.target); } });
